@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySphere - Học tập thông minh</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:22px;font-weight:bold;color:#315bea}
+button{border:0;border-radius:10px;padding:12px 17px;background:#315bea;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#eaf0ff;color:#315bea}
+main{max-width:850px;margin:25px auto;padding:0 16px}
+.card{background:white;border-radius:16px;padding:22px;margin-bottom:17px;box-shadow:0 3px 15px #18254b0a}
+h1{font-size:30px;margin:10px 0}
+h2{font-size:21px}
+p{line-height:1.6;color:#667085}
+input,select{width:100%;padding:14px;border:1px solid #dce1eb;border-radius:10px;margin:7px 0 15px;font-size:16px;background:white}
+.tag{display:inline-block;background:#eaf0ff;color:#315bea;padding:6px 10px;border-radius:20px;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+.question{padding:15px 0;border-bottom:1px solid #eee}
+.option{display:block;background:#f5f7fb;padding:13px;border-radius:9px;margin:9px 0;cursor:pointer}
+.option input{width:auto;margin:0 8px 0 0}
+footer{text-align:center;padding:25px;color:#8991a3;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ StudySphere</div>
+  <button class="secondary" onclick="showLogin()">Đăng nhập</button>
+</header>
+
+<main>
+<section id="home">
+  <div class="card">
+    <span class="tag">NỀN TẢNG HỌC TẬP TRỰC TUYẾN</span>
+    <h1>Học tập thông minh hơn mỗi ngày.</h1>
+    <p>Luyện tập, kiểm tra và theo dõi kết quả học tập của bạn ngay trên một nền tảng.</p>
+    <button onclick="showLogin()">Bắt đầu học tập →</button>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1;min-width:140px">
+      <h2>📚 Kho đề thi</h2><p>Nhiều môn học</p>
+    </div>
+    <div class="card" style="flex:1;min-width:140px">
+      <h2>📝 Kiểm tra</h2><p>Chấm điểm tự động</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Học tập dễ dàng</h2>
+    <p>Truy cập bài tập và kiểm tra mọi lúc, mọi nơi.</p>
+    <button onclick="showLogin()">Khám phá ngay</button>
+  </div>
+</section>
+
+<section id="login" class="hidden">
+  <div class="card">
+    <h2>Chào mừng đến StudySphere!</h2>
+    <p>Chọn chế độ trải nghiệm.</p>
+    <label>Họ và tên</label>
+    <input id="username" placeholder="Nhập tên của bạn">
+    <label>Vai trò</label>
+    <select id="role">
+      <option value="student">Học sinh</option>
+      <option value="admin">Quản trị viên (bản thử nghiệm)</option>
+    </select>
+    <button onclick="login()">Vào hệ thống</button>
+    <button class="secondary" onclick="goHome()">Quay lại</button>
+    <p style="font-size:12px">Đây hiện là chế độ trải nghiệm, chưa phải đăng nhập tài khoản thật.</p>
+  </div>
+</section>
+
+<section id="student" class="hidden">
+  <div class="row">
+    <div><span class="tag">KHU VỰC HỌC SINH</span><h1 id="welcome"></h1></div>
+    <button class="secondary" onclick="logout()">Đăng xuất</button>
+  </div>
+  <div class="card">
+    <h2>📚 Đề thi của bạn</h2>
+    <p>Toán học · Trắc nghiệm · 3 câu hỏi</p>
+    <button onclick="startQuiz()">Bắt đầu làm bài →</button>
+  </div>
+  <div class="card">
+    <h2>📊 Kết quả gần đây</h2>
+    <p id="lastResult">Bạn chưa hoàn thành bài thi nào.</p>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="card">
+    <div class="row"><span class="tag">BÀI KIỂM TRA TOÁN</span><span id="progress">3 câu hỏi</span></div>
+    <h2>Đề kiểm tra thử</h2>
+    <form id="quizForm">
+      <div class="question">
+        <b>1. Giá trị của 2 + 3 là bao nhiêu?</b>
+        <label class="option"><input type="radio" name="q1" value="0"> 4</label>
+        <label class="option"><input type="radio" name="q1" value="1"> 5</label>
+        <label class="option"><input type="radio" name="q1" value="2"> 6</label>
+      </div>
+      <div class="question">
+        <b>2. Căn bậc hai của 81 là?</b>
+        <label class="option"><input type="radio" name="q2" value="0"> 7</label>
+        <label class="option"><input type="radio" name="q2" value="1"> 8</label>
+        <label class="option"><input type="radio" name="q2" value="2"> 9</label>
+      </div>
+      <div class="question">
+        <b>3. Đạo hàm của x² là?</b>
+        <label class="option"><input type="radio" name="q3" value="0"> 2x</label>
+        <label class="option"><input type="radio" name="q3" value="1"> x</label>
+        <label class="option"><input type="radio" name="q3" value="2"> x³</label>
+      </div>
+      <button type="button" onclick="submitQuiz()">Nộp bài và xem điểm</button>
+      <button type="button" class="secondary" onclick="showStudent()">Thoát bài thi</button>
+    </form>
+  </div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="card">
+    <span class="tag">KẾT QUẢ KIỂM TRA</span>
+    <h1 id="score"></h1>
+    <p id="feedback"></p>
+    <button onclick="showStudent()">Về trang học sinh</button>
+  </div>
+</section>
+
+<section id="admin" class="hidden">
+  <div class="row">
+    <div><span class="tag">QUẢN TRỊ</span><h1>Quản lý hệ thống</h1></div>
+    <button class="secondary" onclick="logout()">Đăng xuất</button>
+  </div>
+  <div class="card">
+    <h2>📚 Quản lý đề thi</h2>
+    <p>Đây là khu vực quản trị thử nghiệm.</p>
+    <button onclick="alert('Chức năng tạo đề sẽ được phát triển ở bước tiếp theo!')">+ Tạo đề thi mới</button>
+  </div>
+  <div class="card">
+    <h2>👨‍🎓 Quản lý học sinh</h2>
+    <p>Chức năng quản lý tài khoản sẽ được kết nối cơ sở dữ liệu sau.</p>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 StudySphere · Học tập thông minh</footer>
+
+<script>
+const sections=['home','login','student','quiz','result','admin'];
+let currentUser='';
+
+function show(id){
+  sections.forEach(s=>document.getElementById(s).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+function showLogin(){show('login')}
+function goHome(){show('home')}
+function login(){
+  const name=document.getElementById('username').value.trim();
+  if(!name){alert('Bạn hãy nhập tên trước nhé!');return}
+  currentUser=name;
+  if(document.getElementById('role').value==='admin'){
+    show('admin');
+  }else{
+    document.getElementById('welcome').textContent='Xin chào, '+name+'!';
+    show('student');
+  }
+}
+function logout(){currentUser='';show('home')}
+function showStudent(){show('student')}
+function startQuiz(){show('quiz')}
+function submitQuiz(){
+  const answers=[1,2,0];
+  let score=0;
+  for(let i=1;i<=3;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){alert('Bạn chưa trả lời đủ 3 câu!');return}
+    if(Number(selected.value)===answers[i-1])score++;
+  }
+  const mark=(score/3*10).toFixed(1);
+  document.getElementById('score').textContent=mark+'/10 điểm';
+  document.getElementById('feedback').textContent='Bạn trả lời đúng '+score+'/3 câu. '+(score===3?'Xuất sắc!': 'Hãy tiếp tục luyện tập nhé!');
+  document.getElementById('lastResult').textContent='Bài kiểm tra Toán: '+mark+'/10 điểm';
+  show('result');
+}
+</script>
+</body>
+</html>
